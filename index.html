@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Cap Réussite, un espace simple pour organiser ses révisions et avancer à son rythme.">
+  <title>Cap Réussite — Ton espace d'étude</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="Cap Réussite, accueil"><span class="brand-mark">C</span><span>cap<span class="brand-accent">réussite</span></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#organiser">Mon planning</a>
+      <a href="#focus">Mode focus</a>
+      <a class="nav-cta" href="#organiser">Commencer</a>
+    </nav>
+  </header>
+
+  <main id="accueil">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> TON ESPACE POUR AVANCER</p>
+        <h1>Un pas après<br>l’autre, <em>tu y arrives.</em></h1>
+        <p class="hero-text">Organise tes révisions, garde le cap et prends le temps de souffler. La réussite se construit à ton rythme.</p>
+        <a class="button button-dark" href="#organiser">Organiser ma journée <span aria-hidden="true">↗</span></a>
+        <div class="hero-note"><span class="avatar-stack" aria-hidden="true"><i>✦</i><i>✎</i><i>✓</i></span><span>Un espace simple, pensé pour les étudiants</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration d'un bureau d'étude" role="img">
+        <div class="sun"></div><div class="art-card art-card-back"></div>
+        <div class="art-card art-card-front"><div class="paper-lines"><b></b><b></b><b></b><b></b></div><span class="paper-check">✓</span></div>
+        <div class="art-pencil"></div><div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+        <div class="art-caption"><span class="caption-icon">✎</span><span><strong>Ta prochaine étape</strong><small>Commence par une petite tâche.</small></span></div>
+      </div>
+    </section>
+
+    <section class="overview wrap" aria-label="Résumé de la journée">
+      <div class="section-heading"><div><p class="eyebrow">TON ESPACE</p><h2>Bonjour, étudiant·e !</h2></div><p class="today-label" id="today-label"></p></div>
+      <div class="stats-grid">
+        <article class="stat-card stat-peach"><span class="stat-icon">✎</span><span class="stat-number" id="stat-total">0</span><span class="stat-label">Tâches prévues</span><span class="stat-foot">Chaque étape compte</span></article>
+        <article class="stat-card stat-lilac"><span class="stat-icon">✓</span><span class="stat-number" id="stat-done">0</span><span class="stat-label">Tâches terminées</span><span class="stat-foot">Bravo pour tes efforts</span></article>
+        <article class="stat-card stat-green"><span class="stat-icon">↗</span><span class="stat-number"><span id="stat-progress">0</span><small>%</small></span><span class="stat-label">Progression du jour</span><div class="progress-track"><span id="progress-fill"></span></div></article>
+      </div>
+    </section>
+
+    <section class="planner wrap" id="organiser">
+      <div class="section-heading planner-heading"><div><p class="eyebrow">UN PLAN QUI TE RESSEMBLE</p><h2>Mon planning</h2><p class="section-intro">Ajoute une tâche et avance à ton rythme.</p></div>
+        <div class="filter-group" role="group" aria-label="Filtrer les tâches"><button class="filter-button active" data-filter="all">Toutes</button><button class="filter-button" data-filter="todo">À faire</button><button class="filter-button" data-filter="done">Terminées</button></div>
+      </div>
+      <div class="planner-layout">
+        <form class="task-form" id="task-form">
+          <div class="form-title"><span class="form-plus">＋</span><div><h3>Nouvelle tâche</h3><p>Note ta prochaine étape.</p></div></div>
+          <label for="task-title">Qu’est-ce que tu veux faire ?</label>
+          <input id="task-title" name="title" type="text" maxlength="90" placeholder="Ex. Réviser le chapitre 2" required>
+          <div class="form-row"><div><label for="task-subject">Matière</label><select id="task-subject" name="subject"><option>Général</option><option>Mathématiques</option><option>Informatique</option><option>Français</option><option>Sciences</option><option>Langues</option><option>Autre</option></select></div><div><label for="task-date">Pour le</label><input id="task-date" name="date" type="date"></div></div>
+          <label for="task-priority">Priorité</label><select id="task-priority" name="priority"><option value="normal">Normale</option><option value="important">Importante</option></select>
+          <button class="button button-dark form-submit" type="submit">Ajouter à mon planning <span aria-hidden="true">＋</span></button>
+          <p class="privacy-note">Tes tâches restent enregistrées sur cet appareil.</p>
+        </form>
+        <div class="task-panel"><div class="task-list-heading"><h3>Mes tâches</h3><span class="task-count" id="task-count">0 tâche</span></div><div id="task-list" class="task-list" aria-live="polite"></div><div class="empty-state" id="empty-state"><span class="empty-icon">✧</span><h3>Ton planning est prêt</h3><p>Ajoute une première tâche pour commencer.</p></div></div>
+      </div>
+    </section>
+
+    <section class="focus-section" id="focus">
+      <div class="focus-inner wrap"><div class="focus-copy"><p class="eyebrow">PRENDS UN MOMENT POUR TOI</p><h2>Une chose à la fois.</h2><p>Choisis une tâche, éloigne les distractions et concentre-toi. Une courte pause t’attend après ta session.</p><div class="focus-tip"><span>✦</span> Astuce : commence par 25 minutes, puis fais une pause.</div></div>
+        <div class="timer-card"><div class="timer-label"><span class="timer-dot"></span> SESSION DE CONCENTRATION</div><div class="timer-display" id="timer-display" aria-live="polite">25:00</div><div class="timer-controls"><button class="button button-dark" id="timer-toggle" type="button">Démarrer</button><button class="button button-light" id="timer-reset" type="button">Réinitialiser</button></div><p class="timer-message" id="timer-message">Tu peux le faire, une minute à la fois.</p></div>
+      </div>
+    </section>
+
+    <section class="closing wrap"><div class="closing-star">✳</div><div><p class="eyebrow">PETIT RAPPEL</p><h2>Le progrès vaut mieux que la perfection.</h2><p>Fais de ton mieux aujourd’hui. Le reste viendra petit à petit.</p></div><a class="button button-outline" href="#organiser">Voir mon planning ↑</a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#accueil"><span class="brand-mark">C</span><span>cap<span class="brand-accent">réussite</span></span></a><p>Conçu pour apprendre avec confiance.</p><span>© 2026 Cap Réussite</span></footer>
+</body>
+</html>
