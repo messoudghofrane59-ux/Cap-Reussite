@@ -59,7 +59,19 @@
           <button class="button button-dark form-submit" type="submit">Ajouter à mon planning <span aria-hidden="true">＋</span></button>
           <p class="privacy-note">Tes tâches restent enregistrées sur cet appareil.</p>
         </form>
-        <div class="task-panel"><div class="task-list-heading"><h3>Mes tâches</h3><span class="task-count" id="task-count">0 tâche</span></div><div id="task-list" class="task-list" aria-live="polite"></div><div class="empty-state" id="empty-state"><span class="empty-icon">✧</span><h3>Ton planning est prêt</h3><p>Ajoute une première tâche pour commencer.</p></div></div>
+        <div class="task-panel"><div class="task-list-heading"><h3>Mes tâches</h3><span class="task-count" id="task-count">0 tâche</span></div><div class="subject-filter">
+    <label for="subject-filter">Filtrer par matière :</label>
+    <select id="subject-filter">
+        <option value="all">Toutes les matières</option>
+        <option>Général</option>
+        <option>Mathématiques</option>
+        <option>Informatique</option>
+        <option>Français</option>
+        <option>Sciences</option>
+        <option>Langues</option>
+        <option>Autre</option>
+    </select>
+</div><div id="task-list" class="task-list" aria-live="polite"></div><div class="empty-state" id="empty-state"><span class="empty-icon">✧</span><h3>Ton planning est prêt</h3><p>Ajoute une première tâche pour commencer.</p></div></div>
       </div>
     </section>
 
